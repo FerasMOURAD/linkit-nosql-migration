@@ -103,6 +103,3 @@ python src/05_benchmark.py
 ```
 
 ---
-
-## Sécurité & fichiers exclus du dépôt
-Les fichiers sensibles ou volumineux sont ignorés via `.gitignore` : `.env`, `Data/*.db`, `exports/` (dumps MongoDB/Neo4j) et `*.zip`.
