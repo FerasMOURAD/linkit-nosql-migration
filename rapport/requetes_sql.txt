@@ -1,0 +1,246 @@
+LINKIT - REQUETES SQL UNIQUEMENT (SQLITE)
+
+Contenu : Q1 a Q10 + Variations libres V1 a V4
+
+
+--------------------------------------------------------------------------------
+Q1 - Suggestions de comptes a distance 2 (amis d'amis)
+Parametre : :uid (utilisateur cible). On exclut :uid et les comptes deja suivis.
+--------------------------------------------------------------------------------
+
+SELECT u2.id, u2.pseudo, COUNT(DISTINCT f1.followee_id) AS common_links
+FROM follows f1
+JOIN follows f2 ON f1.followee_id = f2.follower_id
+JOIN users u2 ON u2.id = f2.followee_id
+WHERE f1.follower_id = :uid
+  AND f2.followee_id != :uid
+  AND NOT EXISTS (
+      SELECT 1 FROM follows f3
+      WHERE f3.follower_id = :uid AND f3.followee_id = f2.followee_id
+  )
+GROUP BY u2.id, u2.pseudo
+ORDER BY common_links DESC, u2.id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+Q2 - Classement des comptes par influence
+Mesure retenue : score = 2 * nb_abonnes + nb_likes_recus
+--------------------------------------------------------------------------------
+
+WITH followers_cnt AS (
+    SELECT followee_id AS uid, COUNT(*) AS nb_followers
+    FROM follows GROUP BY followee_id
+),
+likes_cnt AS (
+    SELECT p.author_id AS uid, COUNT(*) AS nb_likes
+    FROM posts p JOIN likes l ON l.post_id = p.id
+    GROUP BY p.author_id
+)
+SELECT u.id, u.pseudo,
+       COALESCE(f.nb_followers, 0) AS abonnes,
+       COALESCE(l.nb_likes, 0) AS likes_recus,
+       (2 * COALESCE(f.nb_followers, 0) + COALESCE(l.nb_likes, 0)) AS score
+FROM users u
+LEFT JOIN followers_cnt f ON f.uid = u.id
+LEFT JOIN likes_cnt l ON l.uid = u.id
+ORDER BY score DESC, u.id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+Q3 - Plus court chemin de follows de A vers B (profondeur bornee <= 5)
+Parametres : :src (compte A), :dst (compte B).
+--------------------------------------------------------------------------------
+
+WITH RECURSIVE bfs(node, depth) AS (
+    SELECT :src, 0
+    UNION
+    SELECT f.followee_id, bfs.depth + 1
+    FROM bfs
+    JOIN follows f ON f.follower_id = bfs.node
+    WHERE bfs.depth < 5
+)
+SELECT MIN(depth) AS longueur
+FROM bfs
+WHERE node = :dst AND depth > 0;
+
+
+--------------------------------------------------------------------------------
+Q4 - Classement des comptes par nombre d'abonnes
+--------------------------------------------------------------------------------
+
+SELECT u.id, u.pseudo, COUNT(f.follower_id) AS followers
+FROM users u
+LEFT JOIN follows f ON f.followee_id = u.id
+GROUP BY u.id, u.pseudo
+ORDER BY followers DESC, u.id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+Q5 - Posts des comptes suivis par U, tries par date decroissante, avec auteur
+--------------------------------------------------------------------------------
+
+SELECT p.id, p.title, u.id, u.pseudo, p.created_at
+FROM posts p
+JOIN follows f ON p.author_id = f.followee_id
+JOIN users u ON u.id = p.author_id
+WHERE f.follower_id = :uid
+ORDER BY p.created_at DESC, p.id ASC
+LIMIT 20;
+
+
+--------------------------------------------------------------------------------
+Q6 - Nombre de posts par tag
+--------------------------------------------------------------------------------
+
+SELECT t.name, COUNT(*) AS nb_posts
+FROM post_tags pt
+JOIN tags t ON pt.tag_id = t.id
+GROUP BY t.id, t.name
+ORDER BY nb_posts DESC, t.name ASC;
+
+
+--------------------------------------------------------------------------------
+Q7 - Nombre de likes regroupes par mois
+--------------------------------------------------------------------------------
+
+SELECT substr(created_at, 1, 7) AS month, COUNT(*) AS nb_likes
+FROM likes
+GROUP BY month
+ORDER BY month ASC;
+
+
+--------------------------------------------------------------------------------
+Q8 - Nombre de commentaires par auteur, top 10 (exclusion des vides/NULL)
+--------------------------------------------------------------------------------
+
+SELECT u.id, u.pseudo, COUNT(*) AS nb_comments
+FROM comments c
+JOIN users u ON c.user_id = u.id
+WHERE c.content IS NOT NULL AND TRIM(c.content) != ''
+GROUP BY u.id, u.pseudo
+ORDER BY nb_comments DESC, u.id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+Q9 - Detection et comptage structure des anomalies de contenu
+--------------------------------------------------------------------------------
+
+SELECT
+    (SELECT COUNT(*) FROM posts WHERE title IS NULL OR TRIM(title) = '') AS posts_missing_title,
+    (SELECT COUNT(*) FROM posts WHERE content IS NULL OR TRIM(content) = '') AS posts_missing_content,
+    (SELECT COUNT(*) FROM comments WHERE content IS NULL OR TRIM(content) = '') AS comments_empty_or_null;
+
+
+--------------------------------------------------------------------------------
+Q10 - Posts populaires (likes >= seuil) ecrits par des amis d'amis de U (top 10)
+Parametres : :uid, :seuil = 3 (mediane = 2, moyenne = 2.5, max = 11 likes/post).
+--------------------------------------------------------------------------------
+
+WITH fof AS (
+    SELECT DISTINCT f2.followee_id AS uid
+    FROM follows f1
+    JOIN follows f2 ON f1.followee_id = f2.follower_id
+    WHERE f1.follower_id = :uid
+      AND f2.followee_id != :uid
+      AND NOT EXISTS (
+          SELECT 1 FROM follows f3
+          WHERE f3.follower_id = :uid AND f3.followee_id = f2.followee_id
+      )
+)
+SELECT p.id, p.title, u.id, u.pseudo, COUNT(l.user_id) AS score
+FROM posts p
+JOIN fof ON p.author_id = fof.uid
+JOIN users u ON u.id = p.author_id
+JOIN likes l ON l.post_id = p.id
+GROUP BY p.id, p.title, u.id, u.pseudo
+HAVING COUNT(l.user_id) >= :seuil
+ORDER BY score DESC, p.id ASC
+LIMIT 10;
+
+
+================================================================================
+VARIATIONS LIBRES (V1 a V4)
+================================================================================
+
+--------------------------------------------------------------------------------
+V1 (Variation Q1) - Suggestions distance 2 dans la meme ville (city IS NOT NULL)
+--------------------------------------------------------------------------------
+
+SELECT u2.id, u2.pseudo, u2.city, COUNT(DISTINCT f1.followee_id) AS common_links
+FROM users u1
+JOIN follows f1 ON f1.follower_id = u1.id
+JOIN follows f2 ON f1.followee_id = f2.follower_id
+JOIN users u2 ON u2.id = f2.followee_id
+WHERE u1.id = :uid AND u1.city IS NOT NULL AND u2.city = u1.city
+  AND f2.followee_id != :uid
+  AND NOT EXISTS (
+      SELECT 1 FROM follows f3
+      WHERE f3.follower_id = :uid AND f3.followee_id = f2.followee_id
+  )
+GROUP BY u2.id, u2.pseudo, u2.city
+ORDER BY common_links DESC, u2.id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+V2 (Variation Q2) - Influence ponderee : 3*abonnes + 2*commentaires_valides + 1*likes
+--------------------------------------------------------------------------------
+
+WITH fol AS (
+    SELECT followee_id AS uid, COUNT(*) AS nb_f FROM follows GROUP BY followee_id
+),
+lks AS (
+    SELECT p.author_id AS uid, COUNT(*) AS nb_l
+    FROM posts p JOIN likes l ON l.post_id = p.id GROUP BY p.author_id
+),
+coms AS (
+    SELECT p.author_id AS uid, COUNT(*) AS nb_c
+    FROM posts p JOIN comments c ON c.post_id = p.id
+    WHERE c.content IS NOT NULL AND TRIM(c.content) != ''
+    GROUP BY p.author_id
+)
+SELECT u.id, u.pseudo,
+       (3 * COALESCE(f.nb_f, 0) + 2 * COALESCE(c.nb_c, 0) + COALESCE(l.nb_l, 0)) AS weighted_score
+FROM users u
+LEFT JOIN fol f ON f.uid = u.id
+LEFT JOIN coms c ON c.uid = u.id
+LEFT JOIN lks l ON l.uid = u.id
+ORDER BY weighted_score DESC, u.id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+V3 (Variation Q3) - Plus court chemin mixte (FOLLOWS + LIKED + WROTE)
+Note : profondeur logique = 3 sauts auteur<->liker/follow
+--------------------------------------------------------------------------------
+
+WITH RECURSIVE
+edges(u, v) AS (
+    SELECT follower_id, followee_id FROM follows
+    UNION SELECT followee_id, follower_id FROM follows
+    UNION SELECT l.user_id, p.author_id FROM likes l JOIN posts p ON l.post_id = p.id
+    UNION SELECT p.author_id, l.user_id FROM likes l JOIN posts p ON l.post_id = p.id
+),
+bfs(node, depth) AS (
+    SELECT :src, 0
+    UNION
+    SELECT e.v, bfs.depth + 1
+    FROM bfs JOIN edges e ON e.u = bfs.node
+    WHERE bfs.depth < 3
+)
+SELECT MIN(depth) AS longueur FROM bfs WHERE node = :dst AND depth > 0;
+
+
+--------------------------------------------------------------------------------
+V4 (Variation Q7) - Likes sur les 30 derniers jours, regroupes par jour
+--------------------------------------------------------------------------------
+
+SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS nb
+FROM likes
+WHERE created_at >= '2026-09-21'
+GROUP BY day
+ORDER BY day ASC;

@@ -1,0 +1,814 @@
+{
+  "database": "/home/fm/Desktop/Me/Uni_Stuff/BUTSD/NoSQL/Migration_Projet/Data/linkit_source.db",
+  "file_size_mb": 55.92,
+  "audited_at": "2026-11-20T14:25:02",
+  "tables": {
+    "comments": {
+      "row_count": 90000,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "post_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "follows": {
+      "row_count": 149449,
+      "columns": [
+        {
+          "name": "follower_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "followee_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "likes": {
+      "row_count": 100107,
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "post_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "messages": {
+      "row_count": 60000,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "from_user",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "to_user",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sent_at",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "migrations_log": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "script",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "run_at",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "count",
+          "type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "post_tags": {
+      "row_count": 99737,
+      "columns": [
+        {
+          "name": "post_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "tag_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        }
+      ]
+    },
+    "posts": {
+      "row_count": 40000,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "author_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "tags": {
+      "row_count": 41,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "users": {
+      "row_count": 10000,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "pseudo",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "full_name",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "city",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "company",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "bio",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    }
+  },
+  "secondary_indexes": [],
+  "missing_values": {
+    "comments": {
+      "content": {
+        "null": 1823,
+        "empty": 1803,
+        "whitespace_only": 0,
+        "total_missing": 3626,
+        "pct": 4.03
+      }
+    },
+    "posts": {
+      "title": {
+        "null": 2847,
+        "empty": 700,
+        "whitespace_only": 0,
+        "total_missing": 3547,
+        "pct": 8.87
+      }
+    },
+    "users": {
+      "city": {
+        "null": 814,
+        "empty": 0,
+        "whitespace_only": 0,
+        "total_missing": 814,
+        "pct": 8.14
+      },
+      "company": {
+        "null": 300,
+        "empty": 0,
+        "whitespace_only": 0,
+        "total_missing": 300,
+        "pct": 3.0
+      },
+      "bio": {
+        "null": 378,
+        "empty": 0,
+        "whitespace_only": 0,
+        "total_missing": 378,
+        "pct": 3.78
+      }
+    }
+  },
+  "date_formats": {
+    "users.created_at": {
+      "formats": {
+        "YYYY-MM-DD": 10000
+      },
+      "unique_format_count": 1,
+      "min_lex": "2024-10-20",
+      "max_lex": "2026-10-21"
+    },
+    "posts.created_at": {
+      "formats": {
+        "YYYY-MM-DD HH:MM:SS.fff": 40000
+      },
+      "unique_format_count": 1,
+      "min_lex": "2025-10-20 08:59:48.214784",
+      "max_lex": "2026-10-21 08:08:48.287478"
+    },
+    "comments.created_at": {
+      "formats": {
+        "YYYY-MM-DD HH:MM:SS.fff": 89999,
+        "YYYY-MM-DD HH:MM:SS": 1
+      },
+      "unique_format_count": 2,
+      "min_lex": "2025-10-20 08:51:49.003740",
+      "max_lex": "2026-10-21 08:44:48.578038"
+    },
+    "likes.created_at": {
+      "formats": {
+        "YYYY-MM-DD HH:MM:SS.fff": 100107
+      },
+      "unique_format_count": 1,
+      "min_lex": "2025-10-20 08:55:49.174826",
+      "max_lex": "2026-10-21 08:44:49.468603"
+    },
+    "follows.created_at": {
+      "formats": {
+        "YYYY-MM-DD HH:MM:SS.fff": 149449
+      },
+      "unique_format_count": 1,
+      "min_lex": "2025-10-20 08:50:47.302912",
+      "max_lex": "2026-10-21 08:45:47.936558"
+    },
+    "messages.sent_at": {
+      "formats": {
+        "YYYY-MM-DD HH:MM:SS.fff": 60000
+      },
+      "unique_format_count": 1,
+      "min_lex": "2025-10-20 08:49:50.046414",
+      "max_lex": "2026-10-21 08:06:49.837526"
+    }
+  },
+  "integrity_and_business_anomalies": {
+    "foreign_key_violations_by_table": {},
+    "orphans": {
+      "posts_orphan_author": 0,
+      "comments_orphan_post": 0,
+      "comments_orphan_user": 0,
+      "likes_orphan_user": 0,
+      "likes_orphan_post": 0,
+      "follows_orphan_follower": 0,
+      "follows_orphan_followee": 0,
+      "messages_orphan_from": 0,
+      "messages_orphan_to": 0,
+      "post_tags_orphan_post": 0,
+      "post_tags_orphan_tag": 0
+    },
+    "business_checks": {
+      "self_follows": 0,
+      "self_messages": 0,
+      "self_likes": 11,
+      "duplicate_emails_case_insensitive": 0,
+      "duplicate_pseudos_case_insensitive": 0,
+      "duplicate_posts_same_author_title_content": 0,
+      "duplicate_comments_same_post_user_content": 0,
+      "tags_unused": 0,
+      "tags_case_duplicates": 0,
+      "posts_without_tags": 0,
+      "users_without_posts": 179,
+      "users_isolated_no_follows": 0
+    },
+    "content_anomalies_q9": {
+      "posts_null_or_empty_title": 3547,
+      "posts_null_or_empty_content": 0,
+      "comments_null_or_empty_content": 3626,
+      "messages_null_or_empty_content": 0
+    }
+  },
+  "format_anomalies": {
+    "invalid_email_count": 0,
+    "invalid_email_samples": [],
+    "distinct_cities_raw": 31,
+    "distinct_cities_normalized": 30,
+    "top_15_cities": [
+      [
+        null,
+        814
+      ],
+      [
+        "Séoul",
+        337
+      ],
+      [
+        "New York",
+        331
+      ],
+      [
+        "Londres",
+        329
+      ],
+      [
+        "Berlin",
+        327
+      ],
+      [
+        "Singapour",
+        325
+      ],
+      [
+        "Bordeaux",
+        323
+      ],
+      [
+        "Tunis",
+        319
+      ],
+      [
+        "Madrid",
+        319
+      ],
+      [
+        "Lyon",
+        317
+      ],
+      [
+        "Alger",
+        317
+      ],
+      [
+        "Rome",
+        316
+      ],
+      [
+        "Abidjan",
+        315
+      ],
+      [
+        "Rennes",
+        314
+      ],
+      [
+        "Casablanca",
+        312
+      ]
+    ],
+    "all_tags": [
+      [
+        "pandas",
+        2546
+      ],
+      [
+        "devops",
+        2516
+      ],
+      [
+        "spark",
+        2515
+      ],
+      [
+        "prisma",
+        2506
+      ],
+      [
+        "cloud",
+        2501
+      ],
+      [
+        "svelte",
+        2500
+      ],
+      [
+        "kotlin",
+        2493
+      ],
+      [
+        "flask",
+        2485
+      ],
+      [
+        "neo4j",
+        2470
+      ],
+      [
+        "rust",
+        2463
+      ],
+      [
+        "graphql",
+        2462
+      ],
+      [
+        "redis",
+        2451
+      ],
+      [
+        "fastapi",
+        2450
+      ],
+      [
+        "react",
+        2449
+      ],
+      [
+        "spring",
+        2448
+      ],
+      [
+        "web",
+        2446
+      ],
+      [
+        "vue",
+        2444
+      ],
+      [
+        "tensorflow",
+        2443
+      ],
+      [
+        "aws",
+        2437
+      ],
+      [
+        "go",
+        2436
+      ],
+      [
+        "mobile",
+        2432
+      ],
+      [
+        "gcp",
+        2428
+      ],
+      [
+        "nosql",
+        2424
+      ],
+      [
+        "mongodb",
+        2423
+      ],
+      [
+        "docker",
+        2423
+      ],
+      [
+        "sql",
+        2421
+      ],
+      [
+        "python",
+        2417
+      ],
+      [
+        "data",
+        2416
+      ],
+      [
+        "csharp",
+        2416
+      ],
+      [
+        "kubernetes",
+        2407
+      ],
+      [
+        "swift",
+        2404
+      ],
+      [
+        "scikit-learn",
+        2402
+      ],
+      [
+        "cpp",
+        2396
+      ],
+      [
+        "ai",
+        2392
+      ],
+      [
+        "typescript",
+        2374
+      ],
+      [
+        "kafka",
+        2373
+      ],
+      [
+        "django",
+        2370
+      ],
+      [
+        "angular",
+        2362
+      ],
+      [
+        "javascript",
+        2346
+      ],
+      [
+        "azure",
+        2343
+      ],
+      [
+        "pytorch",
+        2307
+      ]
+    ],
+    "post_content_length": {
+      "count": 40000,
+      "min": 102,
+      "median": 251.0,
+      "avg": 252.12,
+      "p95": 368,
+      "max": 424
+    },
+    "comment_content_length": {
+      "count": 90000,
+      "min": 0,
+      "median": 116.0,
+      "avg": 114.98,
+      "p95": 190,
+      "max": 246
+    }
+  },
+  "cardinalities": {
+    "comments_per_post": {
+      "count": 40000,
+      "min": 0,
+      "median": 2.0,
+      "avg": 2.25,
+      "p95": 5,
+      "max": 11
+    },
+    "likes_per_post": {
+      "count": 40000,
+      "min": 0,
+      "median": 2.0,
+      "avg": 2.5,
+      "p95": 5,
+      "max": 11
+    },
+    "tags_per_post": {
+      "count": 40000,
+      "min": 1,
+      "median": 2.0,
+      "avg": 2.49,
+      "p95": 4,
+      "max": 4
+    },
+    "posts_per_user": {
+      "count": 10000,
+      "min": 0,
+      "median": 4.0,
+      "avg": 4.0,
+      "p95": 8,
+      "max": 13
+    },
+    "followees_per_user_outdegree": {
+      "count": 10000,
+      "min": 0,
+      "median": 15.0,
+      "avg": 14.94,
+      "p95": 29,
+      "max": 30
+    },
+    "followers_per_user_indegree": {
+      "count": 10000,
+      "min": 2,
+      "median": 15.0,
+      "avg": 14.94,
+      "p95": 21,
+      "max": 32
+    }
+  },
+  "samples": {
+    "users": [
+      {
+        "id": 1,
+        "pseudo": "dev_dwtgmlqu008",
+        "full_name": "Lokesh Diop",
+        "email": "user1@linkit.dev",
+        "city": "Paris",
+        "company": "AetherIT",
+        "bio": null,
+        "created_at": "2026-01-21"
+      },
+      {
+        "id": 2,
+        "pseudo": "dev_fyxaaoyj240",
+        "full_name": "June Kimura",
+        "email": "user2@linkit.dev",
+        "city": "Madrid",
+        "company": "NovaTech",
+        "bio": null,
+        "created_at": "2025-11-02"
+      },
+      {
+        "id": 3,
+        "pseudo": "dev_flhavoqe981",
+        "full_name": "Moussa Kobayashi",
+        "email": "user3@linkit.dev",
+        "city": "Rome",
+        "company": "GlobalGit",
+        "bio": null,
+        "created_at": "2025-08-14"
+      }
+    ],
+    "posts": [
+      {
+        "id": 1,
+        "author_id": 4840,
+        "title": "Le guide du Clean Code",
+        "content": "Le déploiement blue-green réduit Le déploiement blue-green réduit Le passage à Kubernetes facilite indispensable pour des contenus hétérogènes. L'approche orientée documents offre une souplesse",
+        "created_at": "2026-04-27 07:08:48.031974"
+      },
+      {
+        "id": 2,
+        "author_id": 6537,
+        "title": "Optimiser ses requêtes Cypher",
+        "content": "Le passage au NoSQL réduit drastiquement Le passage à Kubernetes facilite La clé du projet reste la modélisation. le scaling horizontal de l'application. Le modèle relationnel montre ses limites sur Le déploiement blue-green réduit Le déploiement blue-green réduit L'utilisation d'un graphe permet de calculer",
+        "created_at": "2026-05-18 13:19:48.032141"
+      },
+      {
+        "id": 3,
+        "author_id": 1717,
+        "title": "Sécuriser son API",
+        "content": "Le passage à Kubernetes facilite La volumétrie impose de revoir le schéma. une traçabilité parfaite des états. est un défi majeur en distribué. est un défi majeur en distribué. la consommation des données par le front.",
+        "created_at": "2026-08-06 12:38:48.032167"
+      }
+    ],
+    "comments": [
+      {
+        "id": 1,
+        "post_id": 35689,
+        "user_id": 2883,
+        "content": "L'idée est brillante. As-tu comparé avec Neo4j ? Sujet passionnant. Sujet passionnant. Je partage ce point de vue.",
+        "created_at": "2026-03-05 17:28:48.505222"
+      },
+      {
+        "id": 2,
+        "post_id": 32265,
+        "user_id": 2200,
+        "content": "L'analyse est pointue. Je suis impressionné par les résultats. L'implémentation est élégante. L'idée est brillante. L'analyse est objective.",
+        "created_at": "2026-08-01 16:18:48.505348"
+      },
+      {
+        "id": 3,
+        "post_id": 7716,
+        "user_id": 4698,
+        "content": "C'est très clair et concis. Je recommande la lecture. C'est très utile, merci. À tester de mon côté. Je suis convaincu par l'argument.",
+        "created_at": "2026-09-10 12:19:48.505363"
+      }
+    ],
+    "messages": [
+      {
+        "id": 1,
+        "from_user": 3548,
+        "to_user": 9051,
+        "content": "Intéressant, je creuse. J'ai testé ta stack, top. Salut ! +1 sur ce sujet. Très belle publication. +1 sur ce sujet. Très belle publication. Merci pour le retour.",
+        "sent_at": "2026-05-17 18:11:49.736189"
+      },
+      {
+        "id": 2,
+        "from_user": 2562,
+        "to_user": 6076,
+        "content": "J'ai testé ta stack, top. Sympa la démo ! +1 sur ce sujet. +1 sur ce sujet. Très belle publication. On se capte ? On se capte ? Merci pour le retour. Très belle publication. Intéressant, je creuse.",
+        "sent_at": "2026-10-09 16:09:49.736234"
+      },
+      {
+        "id": 3,
+        "from_user": 7082,
+        "to_user": 9585,
+        "content": "Sympa la démo ! Très belle publication. Intéressant, je creuse. Tu pourrais partager le lien ? Tu pourrais partager le lien ?",
+        "sent_at": "2026-04-03 21:03:49.736247"
+      }
+    ]
+  }
+}

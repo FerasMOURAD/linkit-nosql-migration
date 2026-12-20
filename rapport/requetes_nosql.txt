@@ -1,0 +1,199 @@
+LINKIT - REQUETES NOSQL UNIQUEMENT (NEO4J / MONGODB / HYBRIDE)
+
+Contenu : Q1 a Q10 + Variations libres V1 a V4
+
+
+--------------------------------------------------------------------------------
+Q1 - Suggestions de comptes a distance 2 (amis d'amis)
+Parametre : $uid (utilisateur cible). On exclut $uid et les comptes deja suivis.
+--------------------------------------------------------------------------------
+
+[Neo4j]
+MATCH (u:User {id: $uid})-[:FOLLOWS]->(v:User)-[:FOLLOWS]->(w:User)
+WHERE NOT (u)-[:FOLLOWS]->(w) AND w <> u
+RETURN w.id AS id, w.pseudo AS pseudo, count(DISTINCT v) AS common_links
+ORDER BY common_links DESC, id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+Q2 - Classement des comptes par influence
+Mesure retenue : score = 2 * nb_abonnes + nb_likes_recus
+--------------------------------------------------------------------------------
+
+[Neo4j]
+MATCH (u:User)
+OPTIONAL MATCH (f:User)-[:FOLLOWS]->(u)
+WITH u, count(DISTINCT f) AS abonnes
+OPTIONAL MATCH (u)-[:WROTE]->(p:Post)
+WITH u, abonnes, coalesce(sum(p.likes_count), 0) AS likes_recus
+RETURN u.id AS id, u.pseudo AS pseudo, abonnes, likes_recus,
+       (2 * abonnes + likes_recus) AS score
+ORDER BY score DESC, id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+Q3 - Plus court chemin de follows de A vers B (profondeur bornee <= 5)
+Parametres : $src (compte A), $dst (compte B).
+--------------------------------------------------------------------------------
+
+[Neo4j]
+MATCH p = shortestPath((a:User {id: $src})-[:FOLLOWS*1..5]->(b:User {id: $dst}))
+RETURN length(p) AS longueur, [n IN nodes(p) | n.pseudo] AS chemin;
+
+
+--------------------------------------------------------------------------------
+Q4 - Classement des comptes par nombre d'abonnes
+--------------------------------------------------------------------------------
+
+[Neo4j]
+MATCH (u:User)
+OPTIONAL MATCH (f:User)-[:FOLLOWS]->(u)
+RETURN u.id AS id, u.pseudo AS pseudo, count(f) AS followers
+ORDER BY followers DESC, id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+Q5 - Posts des comptes suivis par U, tries par date decroissante, avec auteur
+Approche hybride : Neo4j -> MongoDB
+--------------------------------------------------------------------------------
+
+[Hybride - Etape 1 : Neo4j]
+MATCH (:User {id: $uid})-[:FOLLOWS]->(v:User)
+RETURN v.id AS id;
+
+[Hybride - Etape 2 : MongoDB]
+mdb["posts"].find(
+    {"author.id": {"$in": suivis}},
+    {"_id": 1, "author.id": 1, "author.pseudo": 1, "title": 1, "created_at": 1}
+).sort([("created_at", -1), ("_id", 1)]).limit(20)
+
+
+--------------------------------------------------------------------------------
+Q6 - Nombre de posts par tag
+--------------------------------------------------------------------------------
+
+[MongoDB]
+mdb["posts"].aggregate([
+    {"$unwind": "$tags"},
+    {"$group": {"_id": "$tags", "nb_posts": {"$sum": 1}}},
+    {"$sort": {"nb_posts": -1, "_id": 1}}
+])
+
+
+--------------------------------------------------------------------------------
+Q7 - Nombre de likes regroupes par mois
+--------------------------------------------------------------------------------
+
+[MongoDB]
+mdb["likes"].aggregate([
+    {"$group": {
+        "_id": {"$dateToString": {"format": "%Y-%m", "date": "$created_at"}},
+        "nb_likes": {"$sum": 1}
+    }},
+    {"$sort": {"_id": 1}}
+])
+
+
+--------------------------------------------------------------------------------
+Q8 - Nombre de commentaires par auteur, top 10 (exclusion des vides/NULL)
+Regle retenue : exclusion des commentaires vides/NULL via is_empty = False.
+--------------------------------------------------------------------------------
+
+[MongoDB]
+mdb["comments"].aggregate([
+    {"$match": {"is_empty": False}},
+    {"$group": {"_id": "$user_id", "nb_comments": {"$sum": 1}}},
+    {"$sort": {"nb_comments": -1, "_id": 1}},
+    {"$limit": 10},
+    {"$lookup": {"from": "users", "localField": "_id", "foreignField": "_id", "as": "u"}},
+    {"$project": {"pseudo": {"$first": "$u.pseudo"}, "nb_comments": 1}}
+])
+
+
+--------------------------------------------------------------------------------
+Q9 - Detection et comptage structure des anomalies de contenu
+--------------------------------------------------------------------------------
+
+[MongoDB]
+{
+    "posts_missing_title": mdb["posts"].count_documents({"anomalies.missing_title": True}),
+    "posts_missing_content": mdb["posts"].count_documents({"anomalies.missing_content": True}),
+    "comments_empty_or_null": mdb["comments"].count_documents({"is_empty": True})
+}
+
+
+--------------------------------------------------------------------------------
+Q10 - Posts populaires (likes >= seuil) ecrits par des amis d'amis de U (top 10)
+Parametres : $uid, seuil = 3 (mediane = 2, moyenne = 2.5, max = 11 likes/post).
+--------------------------------------------------------------------------------
+
+[Neo4j]
+MATCH (u:User {id: $uid})-[:FOLLOWS]->(:User)-[:FOLLOWS]->(w:User)
+WHERE NOT (u)-[:FOLLOWS]->(w) AND w <> u
+RETURN DISTINCT w.id AS id;
+
+[MongoDB]
+mdb["posts"].find(
+    {"author.id": {"$in": friends}, "likes_count": {"$gte": seuil}},
+    {"_id": 1, "author.id": 1, "author.pseudo": 1, "title": 1, "likes_count": 1}
+).sort([("likes_count", -1), ("_id", 1)]).limit(10)
+
+
+================================================================================
+VARIATIONS LIBRES (V1 a V4)
+================================================================================
+
+--------------------------------------------------------------------------------
+V1 (Variation Q1) - Suggestions distance 2 dans la meme ville (city IS NOT NULL)
+--------------------------------------------------------------------------------
+
+[Neo4j]
+MATCH (u:User {id: $uid})-[:FOLLOWS]->(ami:User)-[:FOLLOWS]->(sugg:User)
+WHERE u.city IS NOT NULL AND sugg.city = u.city
+  AND sugg.id <> $uid AND NOT (u)-[:FOLLOWS]->(sugg)
+RETURN sugg.id AS id, sugg.pseudo AS pseudo, sugg.city AS city, count(DISTINCT ami) AS common_links
+ORDER BY common_links DESC, id ASC
+LIMIT 10;
+
+
+--------------------------------------------------------------------------------
+V2 (Variation Q2) - Influence ponderee : 3*abonnes + 2*commentaires_valides + 1*likes
+--------------------------------------------------------------------------------
+
+[Neo4j + MongoDB]
+1) Neo4j : MATCH (u:User) OPTIONAL MATCH (f:User)-[:FOLLOWS]->(u) RETURN u.id AS id, count(f) AS nb
+2) MongoDB (likes) : mdb["posts"].aggregate([{"$group": {"_id": "$author.id", "nb_l": {"$sum": "$likes_count"}}}])
+3) MongoDB (comments valides) : mdb["comments"].aggregate([
+       {"$match": {"is_empty": False}},
+       {"$lookup": {"from": "posts", "localField": "post_id", "foreignField": "_id", "as": "p"}},
+       {"$group": {"_id": {"$first": "$p.author.id"}, "nb_c": {"$sum": 1}}}
+   ])
+4) Calcul Python : score = 3 * nb_abonnes + 2 * nb_comments + nb_likes, tri DESC, top 10.
+
+
+--------------------------------------------------------------------------------
+V3 (Variation Q3) - Plus court chemin mixte (FOLLOWS + LIKED + WROTE)
+Note : profondeur logique = 3 sauts auteur<->liker/follow (6 aretes dans Neo4j)
+--------------------------------------------------------------------------------
+
+[Neo4j]
+MATCH p = shortestPath((a:User {id: $src})-[:FOLLOWS|LIKED|WROTE*1..6]-(b:User {id: $dst}))
+RETURN length(p) AS raw_len;
+
+
+--------------------------------------------------------------------------------
+V4 (Variation Q7) - Likes sur les 30 derniers jours, regroupes par jour
+--------------------------------------------------------------------------------
+
+[MongoDB - PyMongo]
+mdb["likes"].aggregate([
+    {"$match": {"created_at": {"$gte": datetime(2026, 9, 21)}}},
+    {"$group": {
+        "_id": {"$dateToString": {"format": "%Y-%m-%d", "date": "$created_at"}},
+        "nb": {"$sum": 1}
+    }},
+    {"$sort": {"_id": 1}}
+])

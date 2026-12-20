@@ -1,0 +1,43 @@
+{
+  "run_id": "20261120_145327",
+  "source_db": "/home/fm/Desktop/Me/Uni_Stuff/BUTSD/NoSQL/Migration_Projet/Data/linkit_source_mini.db",
+  "target_mongo_db": "linkit_mini",
+  "started_at": "2026-11-20T14:53:27",
+  "collections": {
+    "users": {
+      "read": 1000,
+      "inserted": 1000,
+      "duration_sec": 0.047
+    },
+    "posts": {
+      "read": 4000,
+      "inserted": 4000,
+      "duration_sec": 0.117
+    },
+    "comments": {
+      "read": 9000,
+      "inserted": 9000,
+      "duration_sec": 0.16
+    },
+    "likes": {
+      "read": 9903,
+      "inserted": 9903,
+      "duration_sec": 0.181
+    },
+    "messages": {
+      "read": 6000,
+      "inserted": 6000,
+      "duration_sec": 0.1
+    }
+  },
+  "transformations": {
+    "posts_missing_title_flagged": 365,
+    "comments_empty_or_null_flagged": 351,
+    "self_likes_flagged": 12,
+    "dates_parsed": 29903
+  },
+  "errors": [],
+  "indexes_duration_sec": 0.272,
+  "total_duration_sec": 0.892,
+  "status": "SUCCESS"
+}

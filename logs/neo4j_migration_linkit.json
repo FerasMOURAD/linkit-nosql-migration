@@ -1,0 +1,32 @@
+{
+  "run_id": "20261220_152700",
+  "source_db": "Data/linkit_source.db",
+  "target_neo4j_db": "linkit",
+  "started_at": "2026-12-20T15:27:01",
+  "entities": {
+    "User_nodes": {
+      "read": 10000,
+      "created": 10000,
+      "duration_sec": 4.008
+    },
+    "Post_nodes_and_WROTE": {
+      "read": 40000,
+      "created_posts": 40000,
+      "created_wrote": 40000,
+      "duration_sec": 11.197
+    },
+    "FOLLOWS_edges": {
+      "read": 149449,
+      "created": 149449,
+      "duration_sec": 35.285
+    },
+    "LIKED_edges": {
+      "read": 100107,
+      "created": 100107,
+      "duration_sec": 21.127
+    }
+  },
+  "cleanup_duration_sec": 12.415,
+  "total_duration_sec": 85.026,
+  "status": "SUCCESS"
+}

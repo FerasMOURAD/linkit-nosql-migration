@@ -1,0 +1,29 @@
+dataset,query_id,title,nosql_engine,results_match,sqlite_raw_median_ms,sqlite_idx_median_ms,nosql_median_ms,speedup_vs_raw,speedup_vs_indexed
+mini,Q1,Suggestions distance 2,Neo4j,True,0.512,0.503,13.317,0.04,0.04
+mini,Q2,Classement influence,Neo4j,True,13.634,4.778,57.817,0.24,0.08
+mini,Q3,Plus court chemin (<=5),Neo4j,True,23.987,23.944,6.547,3.66,3.66
+mini,Q4,Top 10 abonnés,Neo4j,True,16.548,7.968,22.796,0.73,0.35
+mini,Q5,Fil comptes suivis,Hybride,True,8.541,0.178,11.802,0.72,0.02
+mini,Q6,Posts par tag,MongoDB,True,6.264,0.973,8.579,0.73,0.11
+mini,Q7,Likes par mois,MongoDB,True,5.038,2.947,9.577,0.53,0.31
+mini,Q8,Top 10 commentateurs,MongoDB,True,8.439,6.906,12.828,0.66,0.54
+mini,Q9,Anomalies de contenu,MongoDB,True,3.435,3.383,4.486,0.77,0.75
+mini,Q10,Posts pop. amis d'amis,Hybride,True,13.181,5.514,24.075,0.55,0.23
+mini,V1,Var Q1: même ville,Neo4j,True,0.373,0.565,8.312,0.04,0.07
+mini,V2,Var Q2: influence pond.,Hybride,True,23.995,13.983,183.41,0.13,0.08
+mini,V3,Var Q3: chemin mixte,Neo4j,True,68.329,81.305,4.568,14.96,17.8
+mini,V4,Var Q7: likes 30j/jour,MongoDB,True,1.168,0.222,1.389,0.84,0.16
+full,Q1,Suggestions distance 2,Neo4j,True,0.749,1.245,12.071,0.06,0.1
+full,Q2,Classement influence,Neo4j,True,372.134,58.187,149.888,2.48,0.39
+full,Q3,Plus court chemin (<=5),Neo4j,True,163.145,138.318,5.085,32.08,27.2
+full,Q4,Top 10 abonnés,Neo4j,True,222.637,303.173,140.584,1.58,2.16
+full,Q5,Fil comptes suivis,Hybride,True,328.899,0.17,6.248,52.64,0.03
+full,Q6,Posts par tag,MongoDB,True,59.621,7.53,63.709,0.94,0.12
+full,Q7,Likes par mois,MongoDB,True,55.311,38.292,66.129,0.84,0.58
+full,Q8,Top 10 commentateurs,MongoDB,True,84.912,200.924,113.784,0.75,1.77
+full,Q9,Anomalies de contenu,MongoDB,True,44.242,48.215,29.632,1.49,1.63
+full,Q10,Posts pop. amis d'amis,Hybride,True,124.597,15.761,21.655,5.75,0.73
+full,V1,Var Q1: même ville,Neo4j,True,0.425,0.431,5.792,0.07,0.07
+full,V2,Var Q2: influence pond.,Hybride,True,469.439,260.967,1424.09,0.33,0.18
+full,V3,Var Q3: chemin mixte,Neo4j,True,908.254,1105.29,3.76,241.56,293.96
+full,V4,Var Q7: likes 30j/jour,MongoDB,True,9.889,1.882,6.15,1.61,0.31

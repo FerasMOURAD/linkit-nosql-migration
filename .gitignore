@@ -1,0 +1,18 @@
+# Fichiers sensibles & environnement local
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Bases SQLite volumineuses, dumps & archives de rendu
+Data/*.db
+Data/exports/
+exports/
+*.zip
+*.dump
+
+# Fichiers temporaires LaTeX / Jupyter
+*.aux
+*.out
+*.toc
+.ipynb_checkpoints/

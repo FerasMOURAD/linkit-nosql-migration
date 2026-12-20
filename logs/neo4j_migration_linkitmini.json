@@ -1,0 +1,32 @@
+{
+  "run_id": "20261120_191225",
+  "source_db": "/home/fm/Desktop/Me/Uni_Stuff/BUTSD/NoSQL/Migration_Projet/Data/linkit_source_mini.db",
+  "target_neo4j_db": "linkitmini",
+  "started_at": "2026-11-20T19:12:25",
+  "entities": {
+    "User_nodes": {
+      "read": 1000,
+      "created": 1000,
+      "duration_sec": 0.957
+    },
+    "Post_nodes_and_WROTE": {
+      "read": 4000,
+      "created_posts": 4000,
+      "created_wrote": 4000,
+      "duration_sec": 1.851
+    },
+    "FOLLOWS_edges": {
+      "read": 15157,
+      "created": 15157,
+      "duration_sec": 3.805
+    },
+    "LIKED_edges": {
+      "read": 9903,
+      "created": 9903,
+      "duration_sec": 2.22
+    }
+  },
+  "cleanup_duration_sec": 0.644,
+  "total_duration_sec": 9.669,
+  "status": "SUCCESS"
+}

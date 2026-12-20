@@ -1,0 +1,43 @@
+{
+  "run_id": "20261219_220953",
+  "source_db": "Data/linkit_source.db",
+  "target_mongo_db": "linkit",
+  "started_at": "2026-12-19T22:09:53",
+  "collections": {
+    "users": {
+      "read": 10000,
+      "inserted": 10000,
+      "duration_sec": 0.492
+    },
+    "posts": {
+      "read": 40000,
+      "inserted": 40000,
+      "duration_sec": 1.741
+    },
+    "comments": {
+      "read": 90000,
+      "inserted": 90000,
+      "duration_sec": 1.988
+    },
+    "likes": {
+      "read": 100107,
+      "inserted": 100107,
+      "duration_sec": 2.277
+    },
+    "messages": {
+      "read": 60000,
+      "inserted": 60000,
+      "duration_sec": 1.483
+    }
+  },
+  "transformations": {
+    "posts_missing_title_flagged": 3547,
+    "comments_empty_or_null_flagged": 3626,
+    "self_likes_flagged": 11,
+    "dates_parsed": 300107
+  },
+  "errors": [],
+  "indexes_duration_sec": 1.806,
+  "total_duration_sec": 9.791,
+  "status": "SUCCESS"
+}

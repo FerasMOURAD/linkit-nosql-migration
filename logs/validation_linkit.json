@@ -1,0 +1,244 @@
+{
+  "validated_at": "2026-12-20T15:28:30",
+  "source_db": "Data/linkit_source.db",
+  "mongo_db": "linkit",
+  "neo4j_db": "linkit",
+  "total_checks": 21,
+  "passed_checks": 21,
+  "failed_checks": 0,
+  "all_passed": true,
+  "duration_sec": 3.583,
+  "checks": [
+    {
+      "category": "completude",
+      "name": "users: SQLite vs MongoDB",
+      "expected": 10000,
+      "actual": 10000,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "users: SQLite vs Neo4j (:User)",
+      "expected": 10000,
+      "actual": 10000,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "posts: SQLite vs MongoDB",
+      "expected": 40000,
+      "actual": 40000,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "posts: SQLite vs Neo4j (:Post)",
+      "expected": 40000,
+      "actual": 40000,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "posts: SQLite vs Neo4j [:WROTE]",
+      "expected": 40000,
+      "actual": 40000,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "comments: SQLite vs MongoDB",
+      "expected": 90000,
+      "actual": 90000,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "likes: SQLite vs MongoDB",
+      "expected": 100107,
+      "actual": 100107,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "likes: SQLite vs Neo4j [:LIKED]",
+      "expected": 100107,
+      "actual": 100107,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "follows: SQLite vs Neo4j [:FOLLOWS]",
+      "expected": 149449,
+      "actual": 149449,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "messages: SQLite vs MongoDB",
+      "expected": 60000,
+      "actual": 60000,
+      "passed": true
+    },
+    {
+      "category": "completude",
+      "name": "post_tags: SQLite vs MongoDB ($unwind tags)",
+      "expected": 99737,
+      "actual": 99737,
+      "passed": true
+    },
+    {
+      "category": "coherence",
+      "name": "somme likes_count: SQLite vs MongoDB",
+      "expected": 100107,
+      "actual": 100107,
+      "passed": true
+    },
+    {
+      "category": "coherence",
+      "name": "somme likes_count: SQLite vs Neo4j",
+      "expected": 100107,
+      "actual": 100107,
+      "passed": true
+    },
+    {
+      "category": "coherence",
+      "name": "somme comments_count: SQLite vs MongoDB",
+      "expected": 90000,
+      "actual": 90000,
+      "passed": true
+    },
+    {
+      "category": "coherence",
+      "name": "anomalie Q9 posts sans titre: SQLite vs MongoDB",
+      "expected": 3547,
+      "actual": 3547,
+      "passed": true
+    },
+    {
+      "category": "coherence",
+      "name": "anomalie Q9 comments vides/NULL: SQLite vs MongoDB",
+      "expected": 3626,
+      "actual": 3626,
+      "passed": true
+    },
+    {
+      "category": "coherence",
+      "name": "top 5 tags: SQLite vs MongoDB",
+      "expected": [
+        [
+          "pandas",
+          2546
+        ],
+        [
+          "devops",
+          2516
+        ],
+        [
+          "spark",
+          2515
+        ],
+        [
+          "prisma",
+          2506
+        ],
+        [
+          "cloud",
+          2501
+        ]
+      ],
+      "actual": [
+        [
+          "pandas",
+          2546
+        ],
+        [
+          "devops",
+          2516
+        ],
+        [
+          "spark",
+          2515
+        ],
+        [
+          "prisma",
+          2506
+        ],
+        [
+          "cloud",
+          2501
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "category": "coherence",
+      "name": "top 5 abonnés: SQLite vs Neo4j",
+      "expected": [
+        [
+          375,
+          32
+        ],
+        [
+          2205,
+          31
+        ],
+        [
+          8307,
+          30
+        ],
+        [
+          9104,
+          30
+        ],
+        [
+          1149,
+          29
+        ]
+      ],
+      "actual": [
+        [
+          375,
+          32
+        ],
+        [
+          2205,
+          31
+        ],
+        [
+          8307,
+          30
+        ],
+        [
+          9104,
+          30
+        ],
+        [
+          1149,
+          29
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "category": "integrite",
+      "name": "MongoDB posts sans auteur",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "category": "integrite",
+      "name": "Neo4j :Post sans [:WROTE]",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "category": "integrite",
+      "name": "MongoDB comments avec post_id orphelin",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    }
+  ]
+}

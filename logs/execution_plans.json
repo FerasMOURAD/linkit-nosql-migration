@@ -1,0 +1,222 @@
+{
+  "mini": {
+    "sqlite_raw": {
+      "Q1": [
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH f3 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=? AND followee_id=?)",
+        "SEARCH u2 USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)"
+      ],
+      "Q3": [
+        "CO-ROUTINE bfs",
+        "SETUP",
+        "SCAN CONSTANT ROW",
+        "RECURSIVE STEP",
+        "SCAN bfs",
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH bfs"
+      ],
+      "Q5": [
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)",
+        "SCAN p",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "Q6": [
+        "SCAN pt",
+        "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR GROUP BY"
+      ],
+      "Q10": [
+        "CO-ROUTINE fof",
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "USE TEMP B-TREE FOR DISTINCT",
+        "SCAN p",
+        "BLOOM FILTER ON l (post_id=?)",
+        "SEARCH l USING AUTOMATIC COVERING INDEX (post_id=?)",
+        "BLOOM FILTER ON fof (uid=?)",
+        "SEARCH fof USING AUTOMATIC COVERING INDEX (uid=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "sqlite_indexed": {
+      "Q1": [
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH f3 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=? AND followee_id=?)",
+        "SEARCH u2 USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)"
+      ],
+      "Q3": [
+        "CO-ROUTINE bfs",
+        "SETUP",
+        "SCAN CONSTANT ROW",
+        "RECURSIVE STEP",
+        "SCAN bfs",
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH bfs"
+      ],
+      "Q5": [
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)",
+        "SEARCH p USING INDEX idx_posts_author_created (author_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "Q6": [
+        "SCAN t",
+        "SEARCH pt USING COVERING INDEX idx_post_tags_tag (tag_id=?)"
+      ],
+      "Q10": [
+        "CO-ROUTINE fof",
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "USE TEMP B-TREE FOR DISTINCT",
+        "SCAN fof",
+        "SEARCH p USING COVERING INDEX idx_posts_author_created (author_id=?)",
+        "SEARCH l USING INDEX idx_likes_post (post_id=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "mongodb": {
+      "Q5_find": {
+        "executionTimeMillis": 0,
+        "totalDocsExamined": 17,
+        "totalKeysExamined": 17,
+        "winningPlan": "LIMIT"
+      },
+      "Q8_aggregate": {
+        "stages_summary": [
+          "$cursor",
+          "$sort"
+        ]
+      }
+    },
+    "neo4j": {
+      "Q1_profile": {
+        "total_db_hits": 1796,
+        "root_operator": "ProduceResults@linkitmini"
+      },
+      "Q3_profile": {
+        "total_db_hits": 67,
+        "root_operator": "ProduceResults@linkitmini"
+      }
+    }
+  },
+  "full": {
+    "sqlite_raw": {
+      "Q1": [
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH f3 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=? AND followee_id=?)",
+        "SEARCH u2 USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)"
+      ],
+      "Q3": [
+        "CO-ROUTINE bfs",
+        "SETUP",
+        "SCAN CONSTANT ROW",
+        "RECURSIVE STEP",
+        "SCAN bfs",
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH bfs"
+      ],
+      "Q5": [
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)",
+        "SCAN p",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "Q6": [
+        "SCAN pt",
+        "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR GROUP BY"
+      ],
+      "Q10": [
+        "CO-ROUTINE fof",
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "USE TEMP B-TREE FOR DISTINCT",
+        "SCAN p",
+        "BLOOM FILTER ON l (post_id=?)",
+        "SEARCH l USING AUTOMATIC COVERING INDEX (post_id=?)",
+        "BLOOM FILTER ON fof (uid=?)",
+        "SEARCH fof USING AUTOMATIC COVERING INDEX (uid=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "sqlite_indexed": {
+      "Q1": [
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH f3 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=? AND followee_id=?)",
+        "SEARCH u2 USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)"
+      ],
+      "Q3": [
+        "CO-ROUTINE bfs",
+        "SETUP",
+        "SCAN CONSTANT ROW",
+        "RECURSIVE STEP",
+        "SCAN bfs",
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH bfs"
+      ],
+      "Q5": [
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)",
+        "SEARCH p USING INDEX idx_posts_author_created (author_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "Q6": [
+        "SCAN t",
+        "SEARCH pt USING COVERING INDEX idx_post_tags_tag (tag_id=?)"
+      ],
+      "Q10": [
+        "CO-ROUTINE fof",
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "USE TEMP B-TREE FOR DISTINCT",
+        "SCAN fof",
+        "SEARCH p USING COVERING INDEX idx_posts_author_created (author_id=?)",
+        "SEARCH l USING INDEX idx_likes_post (post_id=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "mongodb": {
+      "Q5_find": {
+        "executionTimeMillis": 0,
+        "totalDocsExamined": 18,
+        "totalKeysExamined": 18,
+        "winningPlan": "LIMIT"
+      },
+      "Q8_aggregate": {
+        "stages_summary": [
+          "$cursor",
+          "$sort"
+        ]
+      }
+    },
+    "neo4j": {
+      "Q1_profile": {
+        "total_db_hits": 2097,
+        "root_operator": "ProduceResults@linkit"
+      },
+      "Q3_profile": {
+        "total_db_hits": 449,
+        "root_operator": "ProduceResults@linkit"
+      }
+    }
+  }
+}
