@@ -1,6 +1,6 @@
 # Migration SQLite vers MongoDB & Neo4j — Cas d'étude *LinkIt*
 
-Projet de **BUT Science des Données (S5, Université de Lille)** : preuve de concept (PoC) de migration d'une base relationnelle unique (**SQLite**) vers une architecture NoSQL polyglotte (**MongoDB** + **Neo4j**), avec validation automatisée et benchmark comparatif.
+Projet de migration d'une base relationnelle unique (**SQLite**) vers une architecture NoSQL polyglotte (**MongoDB** + **Neo4j**), avec validation automatisée et benchmark comparatif.
 
 ---
 
